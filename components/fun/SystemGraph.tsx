@@ -296,7 +296,7 @@ export default function SystemGraph() {
               <circle r={isHover && node.kind === 'skill' ? r + 3 : r} className="graph__dot" />
               {node.kind === 'core' && (
                 <>
-                  <image href="/profile/priyansh.webp" x={-r} y={-r * 1.1} width={r * 2} height={r * 2.67} preserveAspectRatio="xMidYMin slice" clipPath="url(#graph-core-clip)" className="graph__portrait" />
+                  <image href="/profile/priyansh-avatar.webp" x={-r} y={-r} width={r * 2} height={r * 2} preserveAspectRatio="xMidYMid slice" clipPath="url(#graph-core-clip)" className="graph__portrait" />
                   <circle r={r - 6} className="graph__portrait-ring" />
                 </>
               )}
