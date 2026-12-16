@@ -483,6 +483,17 @@ export const stackLayers: { id: string; label: string; tools: { name: string; al
   },
 ];
 
+/** Hero sky status line, by IST hour. Edit freely — these are the "mood" readouts. */
+export const skyMoods: { from: number; text: string }[] = [
+  { from: 0, text: 'asleep — replies after 10am' },
+  { from: 6, text: 'chai, then inbox' },
+  { from: 10, text: 'deep work, notifications off' },
+  { from: 13, text: 'lunch + reading PRs' },
+  { from: 14, text: 'shipping' },
+  { from: 18, text: 'walk, then side projects' },
+  { from: 21, text: 'probably debugging' },
+];
+
 export const heroContent = {
   eyebrow: 'Full-stack product engineer',
   title: 'I turn ambitious product ideas into reliable, usable software.',

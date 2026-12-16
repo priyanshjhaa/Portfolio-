@@ -6,6 +6,7 @@ import Magnetic from '@/components/fun/Magnetic';
 import Marquee from '@/components/fun/Marquee';
 import ScrambleText from '@/components/fun/ScrambleText';
 import SystemGraph from '@/components/fun/SystemGraph';
+import Sky from '@/components/fun/Sky';
 import Parallax from '@/components/motion/Parallax';
 
 const tickerItems = [
@@ -31,6 +32,7 @@ export default function Hero() {
       <Parallax className="hero__field" distance={60} fadeTo={0}>
         <DotField />
       </Parallax>
+      <Sky />
       <div className="wrap hero__wrap">
         <div className="hero__grid">
           <div data-reveal>
