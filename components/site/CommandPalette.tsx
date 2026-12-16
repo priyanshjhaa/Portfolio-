@@ -6,6 +6,7 @@ import { ArrowUpRight, CornerDownLeft, FileText, Github, Hash, Layers3, Mail, Mo
 import { contact, projects } from '@/lib/data';
 import { triggerBurst } from '@/components/fun/PacketBurst';
 import { summonCompanion } from '@/components/fun/Companion';
+import { toggleXray } from '@/components/fun/DevLayer';
 
 type Group = 'Projects' | 'Sections' | 'Contact' | 'Fun';
 
@@ -114,6 +115,16 @@ function buildItems(): PaletteItem[] {
           window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
         }, 700);
       },
+    },
+    {
+      id: 'f-xray',
+      label: 'sudo x-ray',
+      hint: 'Debug mode: see the grid, sections and spacing',
+      group: 'Fun',
+      keywords: 'sudo xray x-ray debug grid layout wireframe inspect',
+      secret: ['sudo', 'xray', 'x-ray', 'debug', 'grid'],
+      icon: Layers3,
+      action: toggleXray,
     },
     { id: 'f-coffee', label: 'Brew coffee', hint: '418: I’m a teapot. Try “ship it” instead.', group: 'Fun', keywords: 'coffee brew tea', secret: ['coffee', 'brew', 'tea'], icon: Sparkles, action: () => triggerBurst() },
   ];

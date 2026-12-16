@@ -4160,3 +4160,94 @@ body::after {
   border: 1px solid var(--line-strong);
   border-radius: 4px;
 }
+
+/* ==========================================================================
+   X-ray debug view (⌘K → sudo x-ray)
+   ========================================================================== */
+.xray {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+}
+.xray__cols {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 20px;
+  height: 100%;
+}
+.xray__cols i {
+  background: color-mix(in srgb, var(--accent) 7%, transparent);
+  border-inline: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+}
+@media (max-width: 759px) {
+  .xray__cols {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .xray__cols i:nth-child(n + 5) {
+    display: none;
+  }
+}
+.xray__hud {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 91;
+  margin: 0;
+  padding: 8px 12px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent);
+  border-radius: 10px;
+  background: color-mix(in srgb, var(--bg-raised) 94%, transparent);
+  box-shadow: var(--elev-2);
+  font: 12px var(--mono);
+  color: var(--ink-2);
+}
+.xray__hud span {
+  color: var(--accent);
+}
+.xray__hud button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+:root[data-xray] main section,
+:root[data-xray] main > article > header,
+:root[data-xray] .footer {
+  position: relative;
+  outline: 1px dashed color-mix(in srgb, var(--accent) 55%, transparent);
+  outline-offset: -1px;
+}
+:root[data-xray] main section[id]::after,
+:root[data-xray] main section[class]:not([id])::after {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  z-index: 92;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: 10.5px/1.4 var(--mono);
+  pointer-events: none;
+}
+:root[data-xray] main section[id]::after {
+  content: '<section#' attr(id) '>';
+}
+:root[data-xray] main section[class]:not([id])::after {
+  content: '<section.' attr(class) '>';
+  max-width: 60%;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+:root[data-xray] [data-reveal],
+:root[data-xray] .stagger > * {
+  outline: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
+  outline-offset: 2px;
+}

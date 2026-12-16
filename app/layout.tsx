@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono, Newsreader } from 'next/font/google';
 import './globals.css';
+import DevLayer from '@/components/fun/DevLayer';
 
 const serif = Newsreader({
   subsets: ['latin'],
@@ -61,6 +62,13 @@ export const viewport: Viewport = {
   ],
 };
 
+// Shows up first in view-source. Rendered as a real HTML comment.
+const signature = `<!--
+  Hand-built by Priyansh Jha — product engineer.
+  Reading the source? We'd probably get along: priyanshjhaa17@gmail.com
+  Open the console for more, or press ⌘K and type "sudo".
+-->`;
+
 // Applies the saved or system theme before first paint to avoid a flash.
 const themeScript = `(function(){try{var s=localStorage.getItem('portfolio-theme');var t=s==='light'||s==='dark'?s:(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');document.documentElement.dataset.theme=t;document.documentElement.style.colorScheme=t;}catch(e){}})();`;
 
@@ -74,7 +82,11 @@ export default function RootLayout({
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <div hidden dangerouslySetInnerHTML={{ __html: signature }} />
+        {children}
+        <DevLayer />
+      </body>
     </html>
   );
 }
