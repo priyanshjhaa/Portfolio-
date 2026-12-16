@@ -3938,3 +3938,225 @@ body::after {
 .review-toggle__count {
   color: var(--ink-3);
 }
+
+/* ==========================================================================
+   Deploy log (footer) + colophon
+   ========================================================================== */
+.footer a {
+  color: inherit;
+  text-underline-offset: 3px;
+}
+.footer__deploy {
+  margin-top: 14px;
+}
+.deploy {
+  position: relative;
+  display: inline-block;
+}
+.deploy__line {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: none;
+  color: var(--ink-3);
+  font: 12px var(--mono);
+  cursor: pointer;
+  transition: color 0.2s var(--ease);
+}
+.deploy__line:hover,
+.deploy__line[aria-expanded='true'] {
+  color: var(--ink-2);
+}
+.deploy__line:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.deploy__tri {
+  font-size: 9px;
+  color: var(--accent);
+}
+.deploy__hash {
+  color: var(--ink-2);
+}
+.deploy__log {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  z-index: 20;
+  width: min(460px, calc(100vw - 2 * var(--gutter)));
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-raised) 96%, transparent);
+  box-shadow: var(--elev-3);
+  font: 12px/1.5 var(--mono);
+  color: var(--ink-3);
+  animation: deploy-in 0.25s var(--ease);
+}
+@keyframes deploy-in {
+  from { opacity: 0; transform: translateY(4px); }
+}
+.deploy__cmd {
+  margin: 0 0 10px;
+  color: var(--ink-2);
+}
+.deploy__cmd span {
+  color: var(--accent);
+}
+.deploy__log ol {
+  display: grid;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.deploy__log li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: baseline;
+}
+.deploy__log li a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.deploy__log li a:hover {
+  text-decoration: underline;
+}
+.deploy__subject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: var(--ink-2);
+}
+.deploy__more {
+  display: inline-block;
+  margin-top: 12px;
+  color: var(--ink-2);
+}
+
+.colophon {
+  padding: clamp(36px, 6vw, 72px) 0 clamp(72px, 10vw, 128px);
+}
+.colophon .wrap {
+  display: grid;
+  gap: clamp(48px, 7vw, 88px);
+}
+.colophon__head {
+  display: grid;
+  gap: 18px;
+  max-width: 760px;
+}
+.colophon__head .eyebrow {
+  margin: 0;
+}
+.colophon__title {
+  font-size: clamp(2.8rem, 7vw, 5.4rem);
+  margin: 0;
+}
+.colophon__specs {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  border-top: 1px solid var(--line);
+}
+.colophon__specs div {
+  display: grid;
+  grid-template-columns: minmax(110px, 160px) minmax(0, 1fr);
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.colophon__specs dt {
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  padding-top: 3px;
+}
+.colophon__specs dd {
+  margin: 0;
+  color: var(--ink);
+}
+.colophon__decisions {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 760px) {
+  .colophon__decisions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.cs-block__content.colophon__decisions > * + * {
+  margin-top: 0;
+}
+.colophon__decisions article {
+  padding: 20px 22px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-glass);
+  box-shadow: var(--elev-1);
+}
+.colophon__decisions h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.3rem;
+  color: var(--ink);
+}
+.colophon__decisions p {
+  margin: 8px 0 0;
+  font-size: 1rem;
+}
+.colophon__timeline {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font: 13px/1.5 var(--mono);
+}
+.colophon__timeline li {
+  display: grid;
+  grid-template-columns: 96px 64px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--ink-2);
+}
+.colophon__timeline time {
+  color: var(--ink-3);
+}
+.colophon__timeline a {
+  color: var(--accent);
+}
+@media (max-width: 599px) {
+  .colophon__timeline li {
+    grid-template-columns: 64px minmax(0, 1fr);
+  }
+  .colophon__timeline time {
+    grid-column: 1 / -1;
+  }
+}
+.colophon__actions {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.colophon__actions li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 12px;
+  color: var(--ink-2);
+  line-height: 1.6;
+}
+.colophon__box {
+  width: 14px;
+  height: 14px;
+  margin-top: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+}

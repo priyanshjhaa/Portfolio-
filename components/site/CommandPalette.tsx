@@ -82,6 +82,7 @@ function buildItems(): PaletteItem[] {
     { id: 's-work', label: 'Selected work', hint: 'Projects and case studies', group: 'Sections', href: '/#work', keywords: 'work projects', icon: Hash },
     { id: 's-approach', label: 'Approach', hint: 'How I build and what I can own', group: 'Sections', href: '/#approach', keywords: 'process skills capabilities how i build', icon: Hash },
     { id: 's-log', label: 'Evidence', hint: 'Product archive and shipping trail', group: 'Sections', href: '/#log', keywords: 'log shipping recent changelog', icon: Hash },
+    { id: 's-colophon', label: 'Colophon', hint: 'How this site is built', group: 'Sections', href: '/colophon/', keywords: 'colophon built stack fonts postmortem how', icon: Hash },
     { id: 's-contact', label: 'Contact', hint: 'Availability and links', group: 'Sections', href: '/#contact', keywords: 'contact hire availability', icon: Hash },
   ];
 
