@@ -483,6 +483,53 @@ export const stackLayers: { id: string; label: string; tools: { name: string; al
   },
 ];
 
+/** Hero sky status line, by IST hour. Edit freely — these are the "mood" readouts. */
+export const skyMoods: { from: number; text: string }[] = [
+  { from: 0, text: 'asleep — replies after 10am' },
+  { from: 6, text: 'chai, then inbox' },
+  { from: 10, text: 'deep work, notifications off' },
+  { from: 13, text: 'lunch + reading PRs' },
+  { from: 14, text: 'shipping' },
+  { from: 18, text: 'walk, then side projects' },
+  { from: 21, text: 'probably debugging' },
+];
+
+/**
+ * Case-study margin notes, styled as code-review comments on my own work.
+ * DRAFTS written from each case study's decision / tradeoff / next step — rewrite them in your own words.
+ * `block` is the section they attach to: problem | approach | decision | flow | notes | proof | next.
+ */
+export type ReviewKind = 'learned' | 'regret' | 'nit' | 'would-do-again';
+export const reviewNotes: Record<string, { block: string; kind: ReviewKind; text: string }[]> = {
+  sprout: [
+    { block: 'decision', kind: 'would-do-again', text: 'Building the control plane against a mock adapter first meant every screen got real feedback before a single container ran.' },
+    { block: 'proof', kind: 'nit', text: 'Anything simulated is labelled as simulated. Keeping that label honest is more work than it sounds.' },
+    { block: 'next', kind: 'learned', text: 'Smallest real deploy loop first. A thin path that actually works beats a wide one that is mocked.' },
+  ],
+  atlas: [
+    { block: 'decision', kind: 'would-do-again', text: 'If the report can’t cite it, the report doesn’t say it. That rule shaped the whole data model.' },
+    { block: 'flow', kind: 'nit', text: 'Three services before launch is a lot of moving parts. Right call for retries and limits, but I felt every one of them during setup.' },
+    { block: 'next', kind: 'learned', text: 'Backup, restore and rollback live on the release checklist, not the someday list.' },
+  ],
+  codemap: [
+    { block: 'decision', kind: 'learned', text: 'Grounding beats cleverness: index the repository first, then let anyone ask questions.' },
+    { block: 'next', kind: 'regret', text: 'I evaluated retrieval on repositories I already knew. Larger, unfamiliar ones are the real test.' },
+  ],
+  execute: [
+    { block: 'decision', kind: 'would-do-again', text: 'The model proposes, a person approves, deterministic code executes. I would draw that line in the same place again.' },
+    { block: 'proof', kind: 'nit', text: 'Proposals expire on purpose. A stale approval is worse than no approval.' },
+    { block: 'next', kind: 'learned', text: 'Internal-release telemetry decides what gets fixed next, not my guesses.' },
+  ],
+  axiom: [
+    { block: 'decision', kind: 'learned', text: 'Proposals, projects and invoices are one workflow. Modelling them separately would have meant copying data between them forever.' },
+    { block: 'next', kind: 'nit', text: 'Strict state transitions are worth it, but the interface still has to explain why a step is locked.' },
+  ],
+  cinematch: [
+    { block: 'decision', kind: 'learned', text: 'Mood beats catalogue. Fewer, better-framed choices were easier to act on.' },
+    { block: 'approach', kind: 'regret', text: 'Leaning on third-party APIs got it shipped fast, and left metadata quality out of my hands.' },
+  ],
+};
+
 export const heroContent = {
   eyebrow: 'Full-stack product engineer',
   title: 'I turn ambitious product ideas into reliable, usable software.',

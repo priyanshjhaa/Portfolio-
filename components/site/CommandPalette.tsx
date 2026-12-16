@@ -6,6 +6,7 @@ import { ArrowUpRight, CornerDownLeft, FileText, Github, Hash, Layers3, Mail, Mo
 import { contact, projects } from '@/lib/data';
 import { triggerBurst } from '@/components/fun/PacketBurst';
 import { summonCompanion } from '@/components/fun/Companion';
+import { toggleXray } from '@/components/fun/DevLayer';
 
 type Group = 'Projects' | 'Sections' | 'Contact' | 'Fun';
 
@@ -82,6 +83,7 @@ function buildItems(): PaletteItem[] {
     { id: 's-work', label: 'Selected work', hint: 'Projects and case studies', group: 'Sections', href: '/#work', keywords: 'work projects', icon: Hash },
     { id: 's-approach', label: 'Approach', hint: 'How I build and what I can own', group: 'Sections', href: '/#approach', keywords: 'process skills capabilities how i build', icon: Hash },
     { id: 's-log', label: 'Evidence', hint: 'Product archive and shipping trail', group: 'Sections', href: '/#log', keywords: 'log shipping recent changelog', icon: Hash },
+    { id: 's-colophon', label: 'Colophon', hint: 'How this site is built', group: 'Sections', href: '/colophon/', keywords: 'colophon built stack fonts postmortem how', icon: Hash },
     { id: 's-contact', label: 'Contact', hint: 'Availability and links', group: 'Sections', href: '/#contact', keywords: 'contact hire availability', icon: Hash },
   ];
 
@@ -113,6 +115,16 @@ function buildItems(): PaletteItem[] {
           window.location.href = `mailto:${contact.email}?subject=${subject}&body=${body}`;
         }, 700);
       },
+    },
+    {
+      id: 'f-xray',
+      label: 'sudo x-ray',
+      hint: 'Debug mode: see the grid, sections and spacing',
+      group: 'Fun',
+      keywords: 'sudo xray x-ray debug grid layout wireframe inspect',
+      secret: ['sudo', 'xray', 'x-ray', 'debug', 'grid'],
+      icon: Layers3,
+      action: toggleXray,
     },
     { id: 'f-coffee', label: 'Brew coffee', hint: '418: I’m a teapot. Try “ship it” instead.', group: 'Fun', keywords: 'coffee brew tea', secret: ['coffee', 'brew', 'tea'], icon: Sparkles, action: () => triggerBurst() },
   ];
