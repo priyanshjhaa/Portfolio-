@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { ArrowUpRight, CornerDownLeft, FileText, Github, Hash, Layers3, Mail, Moon, Rocket, Search, Sparkles } from 'lucide-react';
 import { contact, projects } from '@/lib/data';
+import { toggleTheme } from '@/lib/theme';
 import { triggerBurst } from '@/components/fun/PacketBurst';
 import { summonCompanion } from '@/components/fun/Companion';
 import { toggleXray } from '@/components/fun/DevLayer';
@@ -25,17 +26,6 @@ interface PaletteItem {
 }
 
 const groups: Group[] = ['Projects', 'Sections', 'Contact', 'Fun'];
-
-function toggleTheme() {
-  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-  document.documentElement.dataset.theme = next;
-  document.documentElement.style.colorScheme = next;
-  try {
-    window.localStorage.setItem('portfolio-theme', next);
-  } catch {
-    /* ignore */
-  }
-}
 
 function buildItems(): PaletteItem[] {
   const projectItems = projects.flatMap<PaletteItem>((project) => {
@@ -98,7 +88,7 @@ function buildItems(): PaletteItem[] {
   const funItems: PaletteItem[] = [
     { id: 'f-ship', label: 'Ship it', hint: 'Deploy to production (no rollback needed)', group: 'Fun', keywords: 'ship it deploy release launch party', icon: Rocket, action: () => triggerBurst() },
     { id: 'f-mini', label: 'Bring back mini Priyansh', hint: 'The little guy who walks with you', group: 'Fun', keywords: 'mini priyansh companion buddy run character pixel', icon: Sparkles, action: summonCompanion },
-    { id: 'f-theme', label: 'Toggle theme', hint: 'Paper or ink', group: 'Fun', keywords: 'theme dark light mode toggle', icon: Moon, action: toggleTheme },
+    { id: 'f-theme', label: 'Toggle theme', hint: 'Paper or ink', group: 'Fun', keywords: 'theme dark light mode toggle', icon: Moon, action: () => toggleTheme() },
     {
       id: 'f-hire',
       label: 'sudo hire priyansh',
