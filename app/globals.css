@@ -3720,8 +3720,30 @@ body::after {
   border: 0;
   border-radius: 999px;
   background: none;
-  cursor: help;
+  cursor: pointer;
   pointer-events: auto;
+}
+.sky__orb::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: inherit;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.35s var(--ease), transform 0.35s var(--ease);
+}
+.sky__orb:hover::before {
+  opacity: 1;
+  transform: none;
+}
+.sky__orb:active::before {
+  transform: scale(0.8);
+}
+.sky__readout .sky__hint {
+  margin-top: 4px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line);
 }
 .sky__orb:focus-visible {
   outline: 2px solid var(--accent);
@@ -3759,9 +3781,7 @@ body::after {
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 10px;
-  background: color-mix(in srgb, var(--bg-raised) 94%, transparent);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
+  background: var(--bg-raised);
   box-shadow: var(--elev-2);
   font: 11.5px/1.55 var(--mono);
   color: var(--ink-3);
@@ -4276,6 +4296,14 @@ body::after {
     rgba(224, 112, 84, 0.45) calc(var(--horizon-r) + 5px),
     rgba(150, 90, 150, 0.16) calc(var(--horizon-r) + 50px),
     transparent calc(var(--horizon-r) + 120px)
+  ),
+  /* A fainter halo lagging behind the edge, for depth. */
+  radial-gradient(
+    circle at var(--horizon-x) var(--horizon-y),
+    transparent calc(var(--horizon-r) * 0.74 - 70px),
+    rgba(255, 190, 120, 0.16) calc(var(--horizon-r) * 0.74 - 8px),
+    rgba(255, 176, 104, 0.34) calc(var(--horizon-r) * 0.74),
+    transparent calc(var(--horizon-r) * 0.74 + 26px)
   );
 }
 :root[data-horizon]::view-transition-old(root),

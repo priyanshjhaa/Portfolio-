@@ -65,7 +65,7 @@ export function toggleTheme(trigger?: Element | null) {
   transition.ready
     .then(() => {
       const timing: KeyframeAnimationOptions = {
-        duration: sunrise ? 1000 : 850,
+        duration: sunrise ? 1300 : 1150,
         easing: 'cubic-bezier(0.45, 0, 0.2, 1)',
         fill: 'both',
       };
@@ -75,9 +75,14 @@ export function toggleTheme(trigger?: Element | null) {
         { ...timing, pseudoElement: `::view-transition-${sunrise ? 'new' : 'old'}(root)` },
       );
       const glow = horizon.animate({ '--horizon-r': order(['0px', `${radius}px`]) } as PropertyIndexedKeyframes, timing);
-      animations.push(edge, glow);
+      // Ease the glow in and out so it never pops at the orb or the far corner.
+      const fade = horizon.animate([{ opacity: 0 }, { opacity: 1, offset: 0.12 }, { opacity: 1, offset: 0.78 }, { opacity: 0 }], {
+        duration: timing.duration,
+        fill: 'both',
+      });
+      animations.push(edge, glow, fade);
       // Share one clock so the glow stays exactly on the edge.
-      edge.startTime = glow.startTime = document.timeline.currentTime;
+      edge.startTime = glow.startTime = fade.startTime = document.timeline.currentTime;
     })
     .catch(() => {
       /* skipped (rapid toggling, hidden tab): the theme has still been applied */

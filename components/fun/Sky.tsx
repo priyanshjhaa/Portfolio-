@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { skyMoods } from '@/lib/data';
+import { toggleTheme } from '@/lib/theme';
 import { getSky, moodFor, type SkyState } from '@/lib/sky';
 
 // The arc is a quadratic curve whose x is linear in t, so the body can be placed with plain percentages.
@@ -35,7 +36,8 @@ function Moon({ cycle }: { cycle: number }) {
 
 /**
  * A thin horizon across the top of the hero. A sun or moon travels along it with
- * the real time in India; hover, focus or tap it for a tiny weather-station readout.
+ * the real time in India; hover, focus or tap it for a tiny
+ * weather-station readout. Clicking it switches the theme: the sun is the light switch.
  */
 export default function Sky() {
   const [sky, setSky] = useState<SkyState | null>(null);
@@ -84,9 +86,12 @@ export default function Sky() {
             <button
               type="button"
               className="sky__orb"
-              aria-expanded={open}
-              aria-label={`IST ${sky.label}, ${reading}. Priyansh: ${mood}`}
-              onClick={() => setOpen((value) => !value)}
+              aria-label={`IST ${sky.label}, ${reading}. Priyansh: ${mood}. Switch theme`}
+              onClick={(event) => {
+                // Touch has no hover, so a tap also opens the readout.
+                if ((event.nativeEvent as PointerEvent).pointerType === 'touch') setOpen(true);
+                toggleTheme(event.currentTarget);
+              }}
               onBlur={() => setOpen(false)}
             >
               {sky.body === 'moon' ? <Moon cycle={sky.moonCycle} /> : <span className="sky__sun" aria-hidden="true" />}
@@ -97,6 +102,7 @@ export default function Sky() {
               <span>
                 priyansh: <strong>{mood}</strong>
               </span>
+              <span className="sky__hint">press to switch the light</span>
             </p>
           </div>
         )}
