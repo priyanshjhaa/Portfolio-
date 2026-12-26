@@ -2,19 +2,7 @@
 
 import { Moon, Sun } from 'lucide-react';
 import { useEffect, useState } from 'react';
-
-type Theme = 'light' | 'dark';
-
-const storageKey = 'portfolio-theme';
-
-function readTheme(): Theme {
-  return document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
-}
-
-function applyTheme(theme: Theme) {
-  document.documentElement.dataset.theme = theme;
-  document.documentElement.style.colorScheme = theme;
-}
+import { applyTheme, readTheme, themeStorageKey, toggleTheme, type Theme } from '@/lib/theme';
 
 export default function ThemeSwitch() {
   const [theme, setTheme] = useState<Theme | null>(null);
@@ -25,7 +13,7 @@ export default function ThemeSwitch() {
     const media = window.matchMedia('(prefers-color-scheme: dark)');
     const followSystem = () => {
       try {
-        if (window.localStorage.getItem(storageKey)) return;
+        if (window.localStorage.getItem(themeStorageKey)) return;
       } catch {
         /* storage unavailable: keep following the system */
       }
@@ -44,21 +32,10 @@ export default function ThemeSwitch() {
     };
   }, []);
 
-  const toggle = () => {
-    const next: Theme = readTheme() === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    try {
-      window.localStorage.setItem(storageKey, next);
-    } catch {
-      /* ignore */
-    }
-    setTheme(next);
-  };
-
   const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
 
   return (
-    <button type="button" className="icon-btn" onClick={toggle} aria-label={label} title={label}>
+    <button type="button" className="icon-btn" onClick={(event) => toggleTheme(event.currentTarget)} aria-label={label} title={label}>
       {theme === 'dark' ? <Sun aria-hidden="true" /> : <Moon aria-hidden="true" />}
     </button>
   );

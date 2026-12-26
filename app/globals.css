@@ -4251,3 +4251,46 @@ body::after {
   outline: 1px solid color-mix(in srgb, var(--ink) 14%, transparent);
   outline-offset: 2px;
 }
+
+/* ==========================================================================
+   Sunrise / sunset theme switch (lib/theme.ts)
+   ========================================================================== */
+/* Not inherited, so animating it only repaints the glow. */
+@property --horizon-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.horizon {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  pointer-events: none;
+  view-transition-name: horizon;
+  background: radial-gradient(
+    circle at var(--horizon-x) var(--horizon-y),
+    transparent calc(var(--horizon-r) - 90px),
+    rgba(255, 196, 120, 0.2) calc(var(--horizon-r) - 34px),
+    rgba(255, 170, 100, 0.75) calc(var(--horizon-r) - 3px),
+    rgba(255, 226, 180, 0.95) var(--horizon-r),
+    rgba(224, 112, 84, 0.45) calc(var(--horizon-r) + 5px),
+    rgba(150, 90, 150, 0.16) calc(var(--horizon-r) + 50px),
+    transparent calc(var(--horizon-r) + 120px)
+  );
+}
+:root[data-horizon]::view-transition-old(root),
+:root[data-horizon]::view-transition-new(root),
+:root[data-horizon]::view-transition-new(horizon) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+/* Sunset: the old, light page sits on top and shrinks back into the orb. */
+:root[data-horizon='sunset']::view-transition-old(root) {
+  z-index: 1;
+}
+/* Colours must land at once, or the new theme fades in behind the edge. */
+:root[data-horizon] *,
+:root[data-horizon] *::before,
+:root[data-horizon] *::after {
+  transition: none !important;
+}
